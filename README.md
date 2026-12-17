@@ -16,6 +16,12 @@ I'm Jatin. I build software for healthcare, working across AI, web applications,
 
 I work on the interfaces, APIs, data access, and failure handling around those AI features. I also build Parivar, a family health app that keeps each adult in control of their own information.
 
+## Selected work samples
+
+- **Dayweave** shows how a user reviews AI-proposed planning actions before applying them. The provider test covers retry after a Calendar write succeeds and the activity log fails. [Synthetic demo](https://jsohlot.github.io/dayweave/demo.html) · [Pinned provider test](https://github.com/jsohlot/dayweave/blob/924c40c12938dcae567bff6235755c7df8f0f434/src/lib/google.test.ts#L211-L218)
+- **Claim reconciliation** shows how a small adapter handles corrections, replays, and conflicting revisions using fabricated FHIR-shaped records. [Run locally](./demos/fhir-claim-reconciliation/README.md) · [Reconciliation logic](./demos/fhir-claim-reconciliation/reconcile.mjs)
+- **Kidney transplant intake** is a team project. I contributed a backend correction to intake stage calculation and regression coverage. [Stage correction commit](https://github.com/spencerwozniak/kidney-transplant-backend/commit/79e8b309593569275f86b2e2a8a941fb1cb91855)
+
 ## The work
 
 <table>
