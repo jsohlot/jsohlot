@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claim reconciliation walkthrough</title>
+  <script type="module" src="./walkthrough.mjs"></script>
+  <style>
+    body { font: 1rem/1.5 system-ui, sans-serif; max-width: 48rem; padding: 1rem; margin: 2rem auto; color: #18222c; background: #f7f9fb; }
+    h1 { line-height: 1.15; }
+    ol { padding-inline-start: 1.6rem; }
+    li { margin-block: .4rem; overflow-wrap: anywhere; }
+    button { font: inherit; text-align: left; padding: .4rem .65rem; cursor: pointer; border: 1px solid #526273; border-radius: .3rem; background: #fff; }
+    button[aria-disabled="true"] { color: #526273; cursor: default; }
+    button:focus-visible { outline: 3px solid #174fac; outline-offset: 2px; }
+    .comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 1rem; }
+    .comparison section { padding: 0 1rem; border: 1px solid #aab7c3; background: #fff; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Claim reconciliation walkthrough</h1>
+    <p>Apply fabricated deliveries in order to see what the reconciler retains.</p>
+    <ol id="steps" aria-label="Delivery steps"></ol>
+    <button type="button" id="reset">Reset walkthrough</button>
+    <p id="status" role="status"></p>
+    <div class="comparison">
+      <section>
+        <h2>Before delivery</h2>
+        <p id="before"></p>
+      </section>
+      <section>
+        <h2>Currently retained</h2>
+        <p id="current"></p>
+      </section>
+    </div>
+    <h2>Outcome history</h2>
+    <ol id="history"></ol>
+    <noscript>Enable JavaScript to apply deliveries.</noscript>
+  </main>
+</body>
+</html>

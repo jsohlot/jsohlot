@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A week of sleep readings</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: #1e2b2b;
+      background: #f2f5f1;
+      line-height: 1.5;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(100% - 2rem, 44rem); margin: clamp(2rem, 7vw, 5rem) auto; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.04; letter-spacing: -.045em; }
+    h2 { font-size: 1.125rem; }
+    .eyebrow { color: #365e54; margin-bottom: .6rem; font-weight: 700; }
+    .lede { color: #3b504b; margin: 1rem 0 1.5rem; max-width: 47ch; }
+    .scenario {
+      display: flex;
+      align-items: flex-start;
+      gap: .8rem;
+      padding: 1rem;
+      border: 1px solid #9fb9ac;
+      border-radius: .75rem;
+      background: #e6f0e8;
+    }
+    .scenario label { display: block; font-weight: 700; cursor: pointer; }
+    .scenario p { color: #3b504b; font-size: .9rem; margin-top: .2rem; }
+    input { inline-size: 1.25rem; block-size: 1.25rem; margin: .15rem 0 0; accent-color: #225c4c; cursor: pointer; }
+    input:focus-visible { outline: 3px solid #215b82; outline-offset: 3px; }
+    .readings {
+      margin: 1rem 0 2rem;
+      padding: 1.25rem;
+      border-radius: .75rem;
+      background: #173e35;
+      color: #fff;
+    }
+    .value { display: block; margin: .05rem 0 .15rem; font-size: clamp(2rem, 7vw, 3rem); font-weight: 700; letter-spacing: -.04em; }
+    .coverage { color: #d9efe6; }
+    .evidence { overflow: hidden; border: 1px solid #bccdc4; border-radius: .75rem; background: #fff; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    caption { text-align: left; padding: 1rem; font-weight: 700; font-size: 1.125rem; }
+    th, td { padding: .65rem .85rem; border-top: 1px solid #d6e0d9; }
+    thead th { color: #3b504b; background: #f6f8f5; font-size: .875rem; }
+    tbody th { font-size: .875rem; }
+    tbody td { font-variant-numeric: tabular-nums; }
+    .missing { background: #fcf0d8; }
+    .missing td:first-of-type { color: #704907; font-weight: 700; }
+    .empty { color: #526560; }
+    @media (max-width: 27rem) {
+      th, td { padding: .6rem .45rem; font-size: .875rem; }
+      caption { padding: .75rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Synthetic data · September 7–13, 2026</p>
+      <h1>A week of sleep readings</h1>
+      <p class="lede">See how a missing wearable reading changes the weekly average while the same day's check-in stays visible.</p>
+    </header>
+
+    <div class="scenario">
+      <input id="gap" type="checkbox" aria-describedby="scenario-help" autocomplete="off">
+      <div>
+        <label for="gap">Simulate a missing wearable reading</label>
+        <p id="scenario-help">Remove Thursday’s sleep reading and keep its check-in.</p>
+      </div>
+    </div>
+
+    <section class="readings" aria-labelledby="average-heading">
+      <h2 id="average-heading">Average wearable sleep</h2>
+      <div role="status">
+        <span id="average" class="value"></span>
+        <span id="coverage" class="coverage"></span>
+      </div>
+    </section>
+
+    <div class="evidence">
+      <table>
+        <caption>Daily evidence</caption>
+        <thead>
+          <tr>
+            <th scope="col">Day</th>
+            <th scope="col">Wearable sleep</th>
+            <th scope="col">Self-reported check-in</th>
+          </tr>
+        </thead>
+        <tbody id="evidence"></tbody>
+      </table>
+    </div>
+    <noscript><p>Enable JavaScript to try the missing-reading scenario.</p></noscript>
+  </main>
+  <script type="module" src="./walkthrough.mjs"></script>
+</body>
+</html>
