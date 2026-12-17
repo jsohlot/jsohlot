@@ -20,6 +20,7 @@ I work on the interfaces, APIs, data access, and failure handling around those A
 
 - **Dayweave** shows how a user reviews AI-proposed planning actions before applying them. The provider test covers retry after a Calendar write succeeds and the activity log fails. [Synthetic demo](https://jsohlot.github.io/dayweave/demo.html) · [Pinned provider test](https://github.com/jsohlot/dayweave/blob/924c40c12938dcae567bff6235755c7df8f0f434/src/lib/google.test.ts#L211-L218)
 - **Claim reconciliation** shows how a small adapter handles corrections, replays, and conflicting revisions using fabricated FHIR-shaped records. [Run locally](./demos/fhir-claim-reconciliation/README.md) · [Reconciliation logic](./demos/fhir-claim-reconciliation/reconcile.mjs)
+- **Wearable data demo** shows how a weekly sleep summary changes when one device reading is missing and the self-reported check-in stays visible. [Run locally](./demos/health-summary/README.md) · [Tests](./demos/health-summary/summary.test.mjs)
 - **Kidney transplant intake** is a team project. I contributed a backend correction to intake stage calculation and regression coverage. [Stage correction commit](https://github.com/spencerwozniak/kidney-transplant-backend/commit/79e8b309593569275f86b2e2a8a941fb1cb91855)
 - **Facemask detection study**. I coauthored a study reporting detection performance across lighting conditions and different numbers of people in frame. [Paper on arXiv](https://arxiv.org/abs/2401.15675)
 
