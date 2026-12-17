@@ -1,6 +1,16 @@
 # Reconcile corrected claims
 
-A local Node.js demo of ingesting fabricated ExplanationOfBenefit records. It shows a payer correction that arrives with a new resource ID, followed by an out-of-order delivery of the original.
+A payer corrects a fabricated FHIR ExplanationOfBenefit from USD 120 to USD 95 and sends it under a new resource ID. A delayed copy of the original then arrives. The reconciler uses the trusted claim identifier and the source adapter’s revision to keep the correction.
+
+| Delivery for claim A | Result | Retained payment |
+| --- | --- | --- |
+| Original, revision 1 | Inserted | Revision 1 · USD 120 |
+| Identical replay, revision 1 | Replay | Revision 1 · USD 120 |
+| Correction with a new resource ID, revision 2 | Updated | Revision 2 · USD 95 |
+| Delayed copy of the original, revision 1 | Stale | Revision 2 · USD 95 |
+| A second payload claims revision 2 and changes the payment to USD 80 | Rejected as a conflict | Revision 2 · USD 95 |
+
+The walkthrough also inserts a separate claim for USD 40 and rejects a delivery without a trusted identifier. The [scenario](scenario.mjs), [walkthrough](index.html), and [regression tests](reconcile.test.mjs) are all in this directory.
 
 Run from this directory with Node.js 20 or newer.
 
@@ -11,8 +21,6 @@ node demo.mjs
 ```sh
 node --test reconcile.test.mjs
 ```
-
-The demo reports inserted, replay, updated, stale, and inserted, then rejects a missing trusted identifier and a same-revision conflict. The two retained claims are A at revision 2 for USD 95 and B at revision 1 for USD 40.
 
 Start the local walkthrough server from this directory with `python3 -m http.server 8000 --bind 127.0.0.1`.
 Open [the walkthrough](http://127.0.0.1:8000/).
