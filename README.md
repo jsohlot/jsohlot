@@ -1,6 +1,6 @@
 # Jatin Sohlot
 
-[Serelora case](#serelora) · [Dayweave case](#dayweave) · [Try Dayweave](https://jsohlot.github.io/dayweave/)
+[Serelora case](#user-content-serelora) · [Dayweave case](#user-content-dayweave) · [Try Dayweave](https://jsohlot.github.io/dayweave/)
 
 **I build full-stack products that make uncertain results reviewable and recover when an integration fails.**
 
