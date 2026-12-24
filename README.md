@@ -1,10 +1,10 @@
 # Jatin Sohlot
 
+[Serelora case](#serelora) · [Dayweave case](#dayweave) · [Try Dayweave](https://jsohlot.github.io/dayweave/)
+
 **I build full-stack products that make uncertain results reviewable and recover when an integration fails.**
 
 I work across React interfaces, TypeScript services, and external APIs. Two examples show how I handle the point where software needs a person's judgment.
-
-[Serelora case](#serelora) · [Dayweave case](#dayweave) · [Try Dayweave](https://jsohlot.github.io/dayweave/)
 
 ## Serelora
 
@@ -14,7 +14,7 @@ A clinical document can contain useful text even when automated extraction is in
 
 I built the workflow across TypeScript services and a React review screen. I preserved partial text from OCR, added validation, and built a fallback so clinicians could review uncertain results. Keeping partial results available made it possible to continue the review when automated processing fell short.
 
-[Serelora team and company context](https://serelora.com/about)
+[Serelora product release notes for document processing](https://docs.serelora.com/changelog/v1-8-0#see-when-document-processing-is-incomplete)
 
 ## [Dayweave](https://github.com/jsohlot/dayweave)
 
@@ -24,7 +24,7 @@ Dayweave combines Gmail receipts, Calendar availability, and Sheets preferences 
 
 **[Try the synthetic demo](https://jsohlot.github.io/dayweave/)** · [Watch the 90-second walkthrough](https://jsohlot.github.io/dayweave/demo.html)
 
-In the demo, select **Lunch**, choose **Review & add**, and confirm. Repeat the same approval and open **Activity**. The demo retains one sample event for that action and one activity row. Calendar and Sheets writes are simulated, and the demo needs no sign-in.
+In the demo, on **Give lunch a little space**, select **Include in my plan**, then choose **Review & add** and **Confirm & add 1 event**. Repeat the same approval and open **Activity**. The demo retains one sample event for that action and one activity row. Calendar and Sheets writes are simulated, and the demo needs no sign-in.
 
 ### Engineering decisions
 
